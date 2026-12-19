@@ -1,0 +1,37 @@
+:root {
+  /* The signal box: cool register paper, white sheets, ink. */
+  --ground: #e9ece8;
+  --sheet: #fdfefd;
+  --sheet-2: #f2f5f2;
+  --paper: #ffffff;
+  --rule: #c1cac4;
+  --rule-2: #dfe5e0;
+
+  --ink: #1a2320;
+  --ink-2: #44524c;
+  --ink-3: #596861;
+
+  /* The header band: bottle-green painted woodwork. Nothing else is green. */
+  --shell: #14342b;
+  --shell-2: #24493e;
+  --shell-tint: #e1e8e4;
+  --on-shell: #f2f5f2;
+  --on-shell-2: #b4c6be;
+
+  /* Lever colours. Blue is the lock lever: a held lock or a wait. Red is danger: wrong data or an impossible read. */
+  --blue: #1c4e8c;
+  --blue-tint: #e3ebf5;
+  --red: #b3231b;
+
+  --sans: 'Albert Sans', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
