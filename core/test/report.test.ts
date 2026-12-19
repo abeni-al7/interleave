@@ -11,7 +11,7 @@ describe('the examples', () => {
     expect(r.levels!.rr.counts.wrong).toBe(0)
     expect(held(r)).toEqual(['atomic', 'lock', 'rr with retries', 'ser with retries'])
     expect(r.fixes[0]!.changed[0]!.steps).toEqual(['UPDATE accounts SET balance = balance - 80 WHERE id = 1 AND balance >= 80', 'require :rows > 0'])
-    expect(summaryLine(r)).toBe('12 of 14 orders at Read Committed give a result that running them one at a time never would. Repeatable Read stops it.')
+    expect(summaryLine(r)).toBe('12 of 14 orders at Read Committed give a result that running them one at a time never would. Repeatable Read stops it by refusing a transaction in 12 of 14 orders; your code must retry.')
   })
 
   it('finds write skew that only Serializable or a lock stops', () => {

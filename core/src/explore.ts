@@ -243,15 +243,32 @@ export function missed(s: Scenario, level: Level, world: World): Missed[] {
   return out
 }
 
+/** What a transaction read, as plain values, without the engine's own markers. */
+export interface SerialEnd {
+  /** Every sequence that ends this way, with the same reads. */
+  orders: number[][]
+  state: Record<string, Row[]>
+  statuses: Status[]
+  reads: Value[][][]
+}
+
+const readsOf = (w: World): Value[][][] => w.txs.map((t) => t.seen.filter((x) => !(x.length === 2 && x[0] === 'end')))
+
 /** Every distinct way it can end when the transactions run one at a time. */
-export function oneAtATime(s: Scenario): { order: number[]; state: Record<string, Row[]>; statuses: Status[] }[] {
-  const out = new Map<string, { order: number[]; state: Record<string, Row[]>; statuses: Status[] }>()
+export function oneAtATime(s: Scenario): SerialEnd[] {
+  const out = new Map<string, SerialEnd>()
   for (const order of permutations(s.txs.map((_, i) => i))) {
     const w = start(s)
     for (const i of order) while (w.txs[i]!.status === 'running') advance(w, s, 'rc', i)
     const { state, statuses } = resultOf(w, s)
-    const key = `${statuses} ${stateKey(state)}`
-    if (!out.has(key)) out.set(key, { order, state, statuses })
+    const reads = readsOf(w)
+    const key = `${statuses} ${stateKey(state)} ${JSON.stringify(reads)}`
+    const known = out.get(key)
+    if (known) known.orders.push(order)
+    else out.set(key, { orders: [order], state, statuses, reads })
   }
   return [...out.values()]
 }
+
+/** The reads of one order. */
+export const readsIn = (s: Scenario, level: Level, picks: number[]): Value[][][] => readsOf(replay(s, level, picks).world)

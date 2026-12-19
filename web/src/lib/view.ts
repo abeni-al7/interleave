@@ -1,8 +1,11 @@
 // The register as plain data: one line per event, a cell per transaction, the lock each one holds, and the data after.
 
-import { missed, replay, type Event, type Exploration, type Level, type Outcome, type Row, type Scenario, type Status, type Value, type Verdict } from '@interleave/core'
+import { advance, missed, start, type Event, type Exploration, type Level, type Outcome, type Row, type Scenario, type SerialEnd, type Status, type Value, type Verdict } from '@interleave/core'
 
-export type Lane = 'none' | 'held' | 'waits'
+export interface Lane {
+  held: boolean
+  waits: boolean
+}
 
 export interface Line {
   n: number
@@ -13,8 +16,8 @@ export interface Line {
   said: string
   /** The application's own checks that passed right after it. */
   checks: string[]
-  /** Changes this read does not include. */
-  misses: { n: number; tx: number }[]
+  /** Changes this read does not include: made later, made but not committed, or committed and still not seen. */
+  misses: { n: number; tx: number; when: 'later' | 'open' | 'done' }[]
   lanes: Lane[]
   /** The committed data, on the commit of a transaction that wrote. */
   data: DataRow[] | null
@@ -43,7 +46,7 @@ export function dataRows(state: Record<string, Row[]>, before: Record<string, Ro
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 
-function said(e: Event, names: string[]): string {
+function said(e: Event, names: string[], holds: boolean): string {
   const after = e.resumed ? 'the wait ends; ' : ''
   switch (e.kind) {
     case 'read':
@@ -55,7 +58,7 @@ function said(e: Event, names: string[]): string {
       return `${after}${verb} ${plural(e.rows.length, 'row')}${now}`
     }
     case 'wait':
-      return `waits for ${e.waitsFor.map((i) => names[i]).join(' and ')}`
+      return `waits for ${e.waitsFor.map((i) => names[i]).join(' and ')}${holds ? ', still holding its own row lock' : ''}`
     case 'commit':
       return 'commits'
     case 'declined':
@@ -69,22 +72,31 @@ function said(e: Event, names: string[]): string {
 
 const tidy = (s: string) => s.replace(/\s+/g, ' ')
 
-export function register(s: Scenario, level: Level, picks: number[]): Line[] {
-  const { world, events } = replay(s, level, picks)
+export function register(s: Scenario, level: Level, { picks, pattern }: Pick<Outcome, 'picks' | 'pattern'>): Line[] {
   const names = s.txs.map((t) => t.name)
-  const gaps = missed(s, level, world)
-  const lanes: Lane[] = s.txs.map(() => 'none')
+  const world = start(s, true)
+  const { events } = world
+  const lanes: Lane[][] = []
+  let last = names.map((): Lane => ({ held: false, waits: false }))
+  for (const pick of picks) {
+    advance(world, s, level, pick)
+    const after = world.txs.map((t, i): Lane => ({ held: world.tuples.some((x) => x.exclusive === i || x.share.includes(i)), waits: t.status === 'running' && t.waitsFor.length > 0 }))
+    while (lanes.length < events.length) {
+      const e = events[lanes.length]!
+      // A wait that closes a deadlock writes two lines at once; the first shows both transactions still waiting.
+      const now = lanes.length < events.length - 1 ? last.map((x, i) => (i === e.tx ? { ...x, waits: e.kind === 'wait' } : x)) : after
+      // A transaction that ends on this line held its locks until then.
+      lanes.push(now.map((x, i) => (i === e.tx && last[i]!.held ? { ...x, held: true } : x)))
+      last = now
+    }
+  }
+  const commitAt = names.map((_, i) => events.findIndex((e) => e.tx === i && e.kind === 'commit'))
+  // In a lost update the harm is the write made from an old value; a read that was right when its transaction committed is not part of it.
+  const gaps = missed(s, level, world).filter((g) => pattern !== 'lost-update' || g.write < commitAt[events[g.read]!.tx]!)
   let before: Record<string, Row[]> = s.rows
   return events.map((e, at) => {
     const steps = s.txs[e.tx]!.steps
     const step = steps[e.step]
-    const locks = e.kind === 'write' ? e.rows.length > 0 : e.kind === 'read' && step?.k === 'sql' && step.sql.k === 'select' && step.sql.lock !== null && e.rows.length > 0
-    if (e.kind === 'wait') lanes[e.tx] = 'waits'
-    else if (locks) lanes[e.tx] = 'held'
-    else if (e.resumed && lanes[e.tx] === 'waits') lanes[e.tx] = 'none'
-    const shown = lanes.slice()
-    if (['commit', 'declined', 'refused', 'failed'].includes(e.kind)) lanes[e.tx] = 'none'
-
     const checks: string[] = []
     if (e.kind === 'read' || e.kind === 'write') {
       const next = events.find((x, n) => n > at && x.tx === e.tx)
@@ -98,10 +110,10 @@ export function register(s: Scenario, level: Level, picks: number[]): Line[] {
       tx: e.tx,
       kind: e.kind,
       statement: e.kind === 'commit' ? 'COMMIT' : step ? tidy(step.text) : 'COMMIT',
-      said: said(e, names),
+      said: said(e, names, lanes[at]![e.tx]!.held),
       checks,
-      misses: gaps.filter((g) => g.read === at).map((g) => ({ n: g.write + 1, tx: events[g.write]!.tx })),
-      lanes: shown,
+      misses: gaps.filter((g) => g.read === at).map((g) => ({ n: g.write + 1, tx: events[g.write]!.tx, when: g.write > at ? 'later' : commitAt[events[g.write]!.tx]! > at ? 'open' : 'done' })),
+      lanes: lanes[at]!,
       data,
     }
   })
@@ -117,12 +129,31 @@ export function endingText(o: Pick<Outcome, 'statuses'>, names: string[]): strin
   return o.statuses.map((x, i) => `${names[i]} ${STATUS_WORD[x as Exclude<Status, 'running'>]}`).join(', ')
 }
 
+/** "reads 100, then 150". */
+const readsText = (name: string, reads: Value[][]) => `${name} reads ${reads.map((r) => (r.length > 1 ? `(${r.map(value).join(', ')})` : value(r[0]!))).join(', then ') || 'nothing'}`
+
+/** What the transactions read whose reads differ from order to order; empty when the reads are not the point. */
+export function readsShown(o: Outcome, reads: Value[][][], serial: SerialEnd[], names: string[], own: Value[][][]): string {
+  if (o.verdict !== 'stale') return ''
+  return names.flatMap((n, i) => (serial.some((x) => JSON.stringify(x.reads[i]) === JSON.stringify(own[i])) ? [] : [readsText(n, reads[i]!)])).join('; ')
+}
+
 /** Why this ending cannot come from running the transactions one at a time. */
-export function whyWrong(o: Outcome, serial: Pick<Outcome, 'state' | 'statuses'>[], names: string[]): string {
-  const same = serial.filter((x) => JSON.stringify(dataRows(x.state, o.state).map((r) => r.changed)) === JSON.stringify(dataRows(o.state, x.state).map((r) => r.changed)) && !dataRows(o.state, x.state).some((r) => r.changed))
+export function whyWrong(o: Outcome, serial: SerialEnd[], names: string[]): string {
+  if (o.verdict === 'stale') return 'The data is right, but a transaction read values that it could never read running one at a time.'
+  const rows = (state: Record<string, Row[]>) => JSON.stringify(dataRows(state, null).map((r) => `${r.table} ${r.text}`).sort())
+  const same = serial.filter((x) => rows(x.state) === rows(o.state))
   if (!same.length) return 'One at a time, the data never ends like this.'
-  if (o.verdict === 'stale') return 'The data is right, but a transaction read values that no run one at a time would show it.'
-  return `One at a time, this data only comes when ${[...new Set(same.map((x) => endingText(x, names)))].join(', or when ')}. Here ${endingText(o, names)}.`
+  const others = new Set(same.map((x) => x.statuses.filter((y) => y !== 'committed').join()))
+  const only = others.size === 1 ? [...others][0]! : ''
+  if (only && !only.includes(',')) return `The data looks the same, but here ${endingText(o, names)}. One at a time, one of them always ${STATUS_WORD[only as Exclude<Status, 'running'>]}.`
+  return `The data looks the same, but here ${endingText(o, names)}. One at a time it needs a different ending: ${[...new Set(same.map((x) => endingText(x, names)))].join('; or ')}.`
+}
+
+/** What an order that Postgres stopped means for the application. */
+export function refusedText(lines: Line[], names: string[]): string {
+  const stops = lines.filter((l) => l.kind === 'refused')
+  return `Postgres stopped ${stops.map((l) => `${names[l.tx]} at line ${l.n}`).join(' and ')}. Nothing it did was saved. Run it again and the result is correct.`
 }
 
 export const count = (n: number) => n.toLocaleString('en-US')

@@ -27,7 +27,7 @@ export const SUMMARY_TEXT: Record<Summary, string> = {
 export const PATTERN_TEXT: Record<Pattern, { name: string; what: string }> = {
   'lost-update': { name: 'Lost update', what: 'Two transactions read the same row, and the second write is based on the old value, so it erases the first.' },
   'write-skew': { name: 'Write skew', what: 'Each transaction checks rows that the other one is changing. They write different rows, so nothing collides.' },
-  phantom: { name: 'Phantom', what: 'Each transaction checks which rows exist, and the other one is adding a row that the check would have counted.' },
+  phantom: { name: 'Write skew on new rows', what: 'Each transaction checks which rows exist, and the other one is adding a row that the check would have counted.' },
   'read-skew': { name: 'Read skew', what: 'A transaction reads part of the data before a change and part after it.' },
 }
 
@@ -48,5 +48,7 @@ export function summaryLine(r: Report): string {
   if (r.summary === 'safe') return `All ${of} at Read Committed match running the transactions one at a time.`
   if (r.summary === 'retry') return `${bad} of ${of} at Read Committed end with Postgres stopping a transaction. Run it again and the result is correct.`
   const stops = (['rr', 'ser'] as const).find((l) => r.levels![l].counts.wrong + r.levels![l].counts.stale === 0)
-  return `${bad} of ${of} at Read Committed give a result that running them one at a time never would.${stops ? ` ${LEVEL_NAME[stops]} stops it.` : ''}`
+  const refused = stops ? r.levels[stops].counts.refused : 0
+  const how = refused ? ` by refusing a transaction in ${refused.toLocaleString('en-US')} of ${r.levels[stops!].total.toLocaleString('en-US')} orders; your code must retry` : ''
+  return `${bad} of ${of} at Read Committed give a result that running them one at a time never would.${stops ? ` ${LEVEL_NAME[stops]} stops it${how}.` : ''}`
 }

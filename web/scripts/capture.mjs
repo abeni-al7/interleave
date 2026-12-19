@@ -31,7 +31,7 @@ await Promise.all([
     await shot(d, 'desktop')
     await shot(d, 'desktop-full', { fullPage: true })
     await part(d, '#register', 'desktop-register')
-    await d.getByRole('button', { name: /Repeatable Read one/ }).click()
+    await d.getByRole('button', { name: /^Repeatable Read/ }).click()
     await part(d, '#register', 'desktop-refused')
     await d.getByRole('button', { name: 'Examples' }).click()
     await shot(d, 'desktop-examples')
@@ -58,7 +58,22 @@ await Promise.all([
     await part(m, '#register', 'mobile-register')
     await measure(m, 'mobile')
   })(),
-  (async () => measure(await page(320, 640), 'small'))(),
+  ...[1024, 390, 320].flatMap((w) =>
+    ['oncall', 'transfer'].map(async (id) => {
+      const p = await page(w, 844, `/?e=${id}`)
+      await part(p, '#register', `register-${id}-${w}`)
+      await measure(p, `${id}-${w}`)
+    }),
+  ),
+  (async () => {
+    const p = await page(1440, 900)
+    await p.getByRole('button', { name: 'Write it into the scenario' }).first().click()
+    await p.waitForTimeout(700)
+    await shot(p, 'desktop-repaired')
+    await p.locator('.topbar').getByRole('button', { name: 'Explain' }).click()
+    await p.waitForTimeout(500)
+    await shot(p, 'desktop-explain')
+  })(),
 ])
 
 await browser.close()

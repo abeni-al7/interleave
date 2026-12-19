@@ -9,7 +9,11 @@ export function SharePanel({ inputs }: { inputs: Shared }) {
   const [link, setLink] = useState('')
   const [error, setError] = useState('')
   const { copied, copy } = useCopied()
+  const field = useRef<HTMLInputElement>(null)
   useEffect(() => setLink(''), [inputs])
+  useEffect(() => {
+    if (link) field.current?.focus()
+  }, [link])
   const make = async () => {
     setError('')
     try {
@@ -23,7 +27,7 @@ export function SharePanel({ inputs }: { inputs: Shared }) {
       <p>A link carries the scenario, compressed into the part of the address after the #. Browsers never send that part to a server, so the scenario goes only to whoever opens the link: paste it into the review.</p>
       {link ? (
         <div className="inline-row">
-          <input className="mono-input" readOnly value={link} aria-label="Shared link" onFocus={(e) => e.currentTarget.select()} />
+          <input ref={field} className="mono-input" readOnly value={link} aria-label="Shared link" onFocus={(e) => e.currentTarget.select()} />
           <button type="button" className="btn btn-ink" onClick={() => copy(link)}>
             {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
             {copied ? 'Copied' : 'Copy link'}

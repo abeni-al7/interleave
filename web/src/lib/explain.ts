@@ -8,7 +8,7 @@ export function buildPrompt(r: Report, level: Level, ending: Outcome, lines: Lin
   const out = ['You are helping an engineer understand a race between Postgres transactions.', summaryLine(r), '', 'Transactions:']
   for (const tx of s.txs) out.push(`${tx.name}: ${tx.steps.map((x) => `${x.text.replace(/\s+/g, ' ')};`).join(' ')} COMMIT;`)
   out.push('', `One order at ${LEVEL_NAME[level]} (L number, transaction, statement, what happened):`)
-  for (const l of lines) out.push(`L${l.n} ${s.txs[l.tx]!.name}: ${l.statement} -> ${l.said}${l.misses.map((m) => ` (does not include the change at L${m.n})`).join('')}`)
+  for (const l of lines) out.push(`L${l.n} ${s.txs[l.tx]!.name}: ${l.statement} -> ${l.said}${l.misses.map((m) => ` (does not include the change ${m.when === 'later' ? 'made later ' : ''}at L${m.n})`).join('')}`)
   out.push(`Ends as: ${VERDICT_WORD[ending.verdict]}${ending.pattern ? `, ${PATTERN_TEXT[ending.pattern].name}` : ''}. Final data: ${Object.entries(ending.state).map(([t, rows]) => `${t} ${rows.map((x) => `(${rowText(x)})`).join(' ')}`).join('; ')}`)
   const holds = r.fixes.filter((f) => f.works)
   if (holds.length) out.push(`Repairs that hold over every order: ${holds.map((f) => `${f.title}${f.retries ? ' (the application must retry when refused)' : ''}`).join('; ')}.`)

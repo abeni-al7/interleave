@@ -1,5 +1,5 @@
-import { LEVEL_NAME, PATTERN_TEXT, oneAtATime, type Level, type Outcome, type Row, type Scenario } from '@interleave/core'
-import { VERDICT_WORD, count, dataRows, endingText, whyWrong, type DataRow, type Lane, type Line } from '../lib/view.ts'
+import { LEVEL_NAME, PATTERN_TEXT, oneAtATime, readsIn, type Level, type Outcome, type Row, type Scenario } from '@interleave/core'
+import { VERDICT_WORD, count, dataRows, endingText, readsShown, refusedText, whyWrong, type DataRow, type Lane, type Line } from '../lib/view.ts'
 
 const ENDINGS_SHOWN = 8
 
@@ -18,10 +18,11 @@ interface Props {
 export function Register({ scenario, level, endings, ending, lines, lit, onEnding, onLine }: Props) {
   const names = scenario.txs.map((t) => t.name)
   const bad = ending.verdict === 'wrong' || ending.verdict === 'stale'
-  const locks = new Set(lines.flatMap((l) => l.lanes))
+  const held = lines.some((l) => l.lanes.some((x) => x.held))
+  const waits = lines.some((l) => l.lanes.some((x) => x.waits))
   return (
     <section className="panel" id="register" aria-labelledby="register-h">
-      <h2 id="register-h" className="panel-title">
+      <h2 id="register-h" tabIndex={-1} className="panel-title">
         One order at {LEVEL_NAME[level]}, line by line
       </h2>
       <ul className="endings" aria-label="Endings">
@@ -40,8 +41,10 @@ export function Register({ scenario, level, endings, ending, lines, lit, onEndin
           <strong>{PATTERN_TEXT[ending.pattern].name}.</strong> {PATTERN_TEXT[ending.pattern].what}
         </p>
       )}
+      {ending.verdict === 'refused' && <p className="register-intro">{refusedText(lines, names)}</p>}
       <div className="register-box">
-        <table className="register">
+        {(held || waits) && <p className="lane-names">Locks, left to right: {names.join(', ')}</p>}
+        <table className={`register has-${names.length}`}>
           <thead>
             <tr>
               <th scope="col" className="r-n">
@@ -61,9 +64,10 @@ export function Register({ scenario, level, endings, ending, lines, lit, onEndin
             <tr>
               <td className="r-n mono">0</td>
               {names.map((n) => (
-                <td key={n} className="r-tx is-idle" />
+                <td key={n} className="r-tx" />
               ))}
               <td className="r-data">
+                <span className="r-label">Start</span>
                 <Columns scenario={scenario} />
                 <Data rows={dataRows(scenario.rows, null)} tables={scenario.tables.length} />
               </td>
@@ -72,37 +76,53 @@ export function Register({ scenario, level, endings, ending, lines, lit, onEndin
               <tr key={l.n} id={`line-${l.n}`} tabIndex={-1} className={lit === l.n ? 'is-lit' : undefined}>
                 <td className="r-n mono">{l.n}</td>
                 {names.map((name, i) => (
-                  <td key={name} className={`r-tx${i === l.tx ? '' : ' is-idle'}`}>
-                    <LaneBar lane={l.lanes[i]!} />
-                    {i === l.tx && <Entry line={l} name={name} names={names} bad={bad} onLine={onLine} />}
+                  <td key={name} className="r-tx">
+                    <LaneBars lane={l.lanes[i]!} />
+                    {i === l.tx && (
+                      <div className="r-entry">
+                        <Entry line={l} name={name} names={names} bad={bad} onLine={onLine} />
+                      </div>
+                    )}
                   </td>
                 ))}
-                <td className="r-data">{l.data && <Data rows={l.data} tables={scenario.tables.length} />}</td>
+                <td className="r-data">
+                  {l.data && (
+                    <>
+                      <span className="r-label">Committed data</span>
+                      <Data rows={l.data} tables={scenario.tables.length} />
+                    </>
+                  )}
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      {(locks.has('held') || locks.has('waits')) && (
+      {(held || waits) && (
         <ul className="register-key">
-          {locks.has('held') && (
+          {held && (
             <li>
-              <LaneBar lane="held" /> holds a row lock
+              <span className="lane is-held" aria-hidden="true" /> holds a row lock
             </li>
           )}
-          {locks.has('waits') && (
+          {waits && (
             <li>
-              <LaneBar lane="waits" /> waits for one
+              <span className="lane is-waits" aria-hidden="true" /> waits for one
             </li>
           )}
         </ul>
       )}
-      <Ends scenario={scenario} ending={ending} bad={bad} names={names} />
+      <Ends scenario={scenario} level={level} ending={ending} bad={bad} names={names} />
     </section>
   )
 }
 
-const LaneBar = ({ lane }: { lane: Lane }) => (lane === 'none' ? null : <span className={`lane is-${lane}`} aria-hidden="true" />)
+const LaneBars = ({ lane }: { lane: Lane }) => (
+  <span className="r-lanes" aria-hidden="true">
+    {lane.held && <span className="lane is-held" />}
+    {lane.waits && <span className="lane is-waits" />}
+  </span>
+)
 
 function Entry({ line, name, names, bad, onLine }: { line: Line; name: string; names: string[]; bad: boolean; onLine: (n: number) => void }) {
   const stop = ['declined', 'refused', 'failed'].includes(line.kind)
@@ -119,10 +139,11 @@ function Entry({ line, name, names, bad, onLine }: { line: Line; name: string; n
       {bad &&
         line.misses.map((m) => (
           <p key={m.n} className="r-miss">
-            Does not see {names[m.tx]}'s change,{' '}
+            {m.when === 'later' ? `Read too early: ${names[m.tx]} changes this at ` : `Does not see ${names[m.tx]}'s change at `}
             <button type="button" className="line-btn mono" onClick={() => onLine(m.n)}>
               line {m.n}
             </button>
+            {m.when === 'open' && ', not committed yet'}
           </p>
         ))}
     </>
@@ -155,8 +176,14 @@ function Data({ rows, tables }: { rows: DataRow[]; tables: number }) {
 }
 
 /** Where this order ends, beside every way it can end when nothing overlaps. */
-function Ends({ scenario, ending, bad, names }: { scenario: Scenario; ending: Outcome; bad: boolean; names: string[] }) {
+function Ends({ scenario, level, ending, bad, names }: { scenario: Scenario; level: Level; ending: Outcome; bad: boolean; names: string[] }) {
   const serial = oneAtATime(scenario)
+  const own = readsIn(scenario, level, ending.picks)
+  const first = (orders: number[][]) => (orders.length > 1 ? (names.length === 2 ? 'in either order' : `${orders.length} of the sequences`) : `${orders[0]!.map((i) => names[i]).slice(0, -1).join(', then ')} first`)
+  const reads = (r: typeof own) => {
+    const text = readsShown(ending, r, serial, names, own)
+    return text && <p>{text}</p>
+  }
   const data = (state: Record<string, Row[]>) => <Data rows={dataRows(state, null)} tables={scenario.tables.length} />
   return (
     <div className="register-end">
@@ -166,14 +193,20 @@ function Ends({ scenario, ending, bad, names }: { scenario: Scenario; ending: Ou
           <dt>
             This order: {endingText(ending, names)}
           </dt>
-          <dd>{data(ending.state)}</dd>
+          <dd>
+            {reads(own)}
+            {data(ending.state)}
+          </dd>
         </div>
         {serial.map((x, i) => (
             <div key={i}>
               <dt>
-                One at a time, {names[x.order[0]!]} first: {endingText(x, names)}
+                One at a time, {first(x.orders)}: {endingText(x, names)}
               </dt>
-              <dd>{data(x.state)}</dd>
+              <dd>
+                {reads(x.reads)}
+                {data(x.state)}
+              </dd>
             </div>
         ))}
       </dl>

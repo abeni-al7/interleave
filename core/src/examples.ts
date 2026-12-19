@@ -73,11 +73,11 @@ transaction mia:
   create table accounts (id int primary key, balance int);
   insert into accounts values (1, 100), (2, 100);
 
-transaction there:
+transaction rent:
   update accounts set balance = balance - 10 where id = 1;
   update accounts set balance = balance + 10 where id = 2;
 
-transaction back:
+transaction refund:
   update accounts set balance = balance - 30 where id = 2;
   update accounts set balance = balance + 30 where id = 1;
 `,

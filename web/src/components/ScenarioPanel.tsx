@@ -31,9 +31,9 @@ export const ScenarioPanel = forwardRef<HTMLTextAreaElement, Props>(function Sce
         Scenario
       </h2>
       <div className="panel-body">
-        <textarea ref={ref} id="scenario-input" className="code-input" aria-label="Scenario" spellCheck={false} autoCapitalize="off" autoCorrect="off" wrap="off" value={value} onChange={(e) => onChange(e.target.value)} aria-describedby="scenario-hint" />
+        <textarea ref={ref} id="scenario-input" className="code-input" rows={Math.min(Math.max(value.split('\n').length + 1, 10), 19)} aria-label="Scenario" spellCheck={false} autoCapitalize="off" autoCorrect="off" wrap="off" value={value} onChange={(e) => onChange(e.target.value)} aria-describedby="scenario-hint" />
         <p id="scenario-hint" className="hint">
-<span className="mono">name = select …</span> keeps a result, and <span className="mono">require</span> rolls back when the check fails. <span className="mono">:rows</span> is how many rows the last statement touched. BEGIN and COMMIT are added. Drop a file here or{' '}
+          <span className="mono">name = select …</span> keeps a result, and <span className="mono">require</span> rolls back when the check fails. <span className="mono">:rows</span> is how many rows the last statement touched. BEGIN and COMMIT are added. Drop a file here or{' '}
           <button type="button" className="link-btn" onClick={() => file.current?.click()}>
             choose one
           </button>

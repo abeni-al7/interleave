@@ -15,6 +15,12 @@ function exampleFromUrl(): string | null {
   return EXAMPLES.some((e) => e.id === id) ? id : null
 }
 
+/** Scrolls to a panel and puts the keyboard on its heading. */
+function moveTo(panel: 'summary' | 'register') {
+  scrollToElement(document.getElementById(panel), 'start')
+  document.getElementById(`${panel}-h`)?.focus({ preventScroll: true })
+}
+
 export function App() {
   const shared = location.hash.startsWith('#i=')
   const startId = exampleFromUrl() ?? (shared ? null : FIRST.id)
@@ -26,6 +32,7 @@ export function App() {
   const [tab, setTab] = useState<'share' | 'explain'>('share')
   const [menu, setMenu] = useState(false)
   const [loadError, setLoadError] = useState('')
+  const [undo, setUndo] = useState<string | null>(null)
   const menuButton = useRef<HTMLButtonElement>(null)
   const tabsRef = useRef<HTMLElement>(null)
   const editor = useRef<HTMLTextAreaElement>(null)
@@ -51,7 +58,7 @@ export function App() {
   const inputs = useMemo(() => ({ text: deferred }), [deferred])
   const endings = report.levels?.[level].outcomes
   const ending = endings?.[chosen] ?? endings?.[0]
-  const lines = useMemo(() => (report.scenario && ending ? register(report.scenario, level, ending.picks) : []), [report, level, ending])
+  const lines = useMemo(() => (report.scenario && ending ? register(report.scenario, level, ending) : []), [report, level, ending])
   const prompt = useMemo(() => (report.scenario && ending ? buildPrompt(report, level, ending, lines) : ''), [report, level, ending, lines])
 
   const show = (l: Level, n = 0) => {
@@ -63,6 +70,7 @@ export function App() {
   const edit = (v: string) => {
     setText(v)
     setExampleId(null)
+    setUndo(null)
     show(level)
   }
 
@@ -70,6 +78,7 @@ export function App() {
     const e = EXAMPLES.find((x) => x.id === id)!
     setText(e.text)
     setExampleId(id)
+    setUndo(null)
     show('rc')
     setMenu(false)
     history.replaceState(null, '', `/?e=${id}`)
@@ -96,14 +105,24 @@ export function App() {
   }
 
   const repair = (f: Fix) => {
-    if (f.changed.length) edit(applyFix(text, f))
+    if (f.changed.length) {
+      edit(applyFix(text, f))
+      setUndo(text)
+    }
     show(f.level)
-    scrollToElement(document.getElementById(f.changed.length ? 'summary' : 'register'), 'start')
+    moveTo(f.changed.length ? 'summary' : 'register')
+  }
+
+  const takeBack = () => {
+    edit(undo!)
+    show('rc')
+    moveTo('summary')
   }
 
   const openTab = (t: 'share' | 'explain') => {
     setTab(t)
     scrollToElement(tabsRef.current, 'start')
+    requestAnimationFrame(() => document.getElementById(`tab-${t}`)?.focus({ preventScroll: true }))
   }
 
   const example = EXAMPLES.find((e) => e.id === exampleId)
@@ -121,18 +140,20 @@ export function App() {
         </a>
         <p className="tagline">Every order your transactions can run in</p>
         <nav className="topbar-actions" aria-label="Page actions">
-          <div className="menu-wrap">
+          <div
+            className="menu-wrap"
+            onKeyDown={(e) => {
+              if (e.key !== 'Escape' || !menu) return
+              setMenu(false)
+              menuButton.current?.focus()
+            }}
+            onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setMenu(false)}
+          >
             <button ref={menuButton} type="button" className="btn btn-bar" aria-expanded={menu} aria-haspopup="true" onClick={() => setMenu((m) => !m)}>
               Examples <ChevronDown size={16} aria-hidden="true" />
             </button>
             {menu && (
-              <ul className="menu" 
-                onKeyDown={(e) => {
-                  if (e.key !== 'Escape') return
-                  setMenu(false)
-                  menuButton.current?.focus()
-                }}
-              >
+              <ul className="menu">
                 {EXAMPLES.map((e) => (
                   <li key={e.id}>
                     <button type="button" onClick={() => openExample(e.id)} autoFocus={e.id === FIRST.id}>
@@ -212,7 +233,7 @@ export function App() {
             )
           ) : (
             <>
-              <Summary report={report} />
+              <Summary report={report} onUndo={undo === null ? null : takeBack} />
               <Levels report={report} level={level} onLevel={show} />
               {ending && <Register scenario={report.scenario!} level={level} endings={endings!} ending={ending} lines={lines} lit={lit} onEnding={(n) => show(level, n)} onLine={cite} />}
               <Repairs report={report} onUse={repair} />

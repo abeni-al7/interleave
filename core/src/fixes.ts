@@ -119,9 +119,13 @@ export function fixes(s: Scenario, levels: Record<Level, Exploration>): Fix[] {
     const held = rewrite(s, lock)
     if (held) add('lock', 'Lock the rows when you read them', 'FOR UPDATE makes the second transaction wait at its read, so it sees what the first one left behind.', 'rc', held.changed, explore(held.scenario, 'rc'))
   }
-  add('rr', 'Run at Repeatable Read', 'Each transaction sees one fixed moment, and Postgres refuses a write to a row that changed since.', 'rr', [], levels.rr)
+  const rr = levels.rr.counts
+  const rrWhy = rr.wrong + rr.stale
+    ? 'The transactions write different rows, so Repeatable Read has nothing to refuse.'
+    : 'Each transaction sees one fixed moment, and Postgres refuses a write to a row that changed since.'
+  add('rr', 'Run at Repeatable Read', rrWhy, 'rr', [], levels.rr)
   add('ser', 'Run at Serializable', 'Postgres watches what each transaction read and refuses one whenever the mix could not have happened one at a time.', 'ser', [], levels.ser)
-  return out
+  return [...out.filter((f) => f.works), ...out.filter((f) => !f.works)]
 }
 
 /** The scenario text with a repair written into it; everything else stays as the user wrote it. */

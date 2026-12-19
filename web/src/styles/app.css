@@ -434,10 +434,23 @@ strong.mono {
 
 /* Code views. */
 .code-input {
-  height: 400px;
+  max-height: 70vh;
 }
 
-@media (max-width: 900px) {
+/* The statements stay in view beside the register. */
+@media (min-width: 1101px) {
+  .col-left {
+    position: sticky;
+    top: 60px;
+    align-self: start;
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+    padding-block: var(--s-5);
+    margin-block: calc(-1 * var(--s-5));
+  }
+}
+
+@media (max-width: 1100px) {
   .work {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -466,7 +479,7 @@ strong.mono {
   }
 
   .code-input {
-    height: 220px;
+    max-height: 320px;
   }
 }
 
@@ -552,11 +565,26 @@ strong.mono {
   gap: var(--s-2);
 }
 
-/* Scroll targets stop below the sticky header, which takes two rows on a phone. */
-.tabs,
-#summary,
-#register {
-  scroll-margin-top: 72px;
+/* Scrolling and tabbing stop below the sticky header, which takes two rows on a phone. */
+html {
+  scroll-padding-top: 72px;
+}
+
+.inline-row,
+.check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.inline-row input {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+h2:focus {
+  outline: none;
 }
 
 /* The summary. */
@@ -578,6 +606,10 @@ strong.mono {
   color: var(--ink-2);
 }
 
+.summary > :empty {
+  margin-top: calc(-1 * var(--s-2));
+}
+
 /* The three levels, compared in one look. */
 .levels {
   margin: 0;
@@ -587,12 +619,13 @@ strong.mono {
 
 .level {
   display: grid;
-  grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 13rem);
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) minmax(0, 11rem);
   align-items: center;
   gap: var(--s-2) var(--s-4);
-  width: 100%;
+  width: calc(100% + 2 * var(--s-3));
   min-height: 60px;
-  padding: var(--s-2) 0;
+  margin-inline: calc(-1 * var(--s-3));
+  padding: var(--s-2) var(--s-3);
   border: 0;
   border-bottom: 1px solid var(--rule-2);
   background: none;
@@ -611,6 +644,11 @@ strong.mono {
   font-size: 0.875rem;
 }
 
+
+.level[aria-pressed='true'] {
+  background: var(--shell-tint);
+}
+
 .level:hover strong,
 .level[aria-pressed='true'] strong {
   text-decoration: underline;
@@ -623,22 +661,12 @@ strong.mono {
   border: 1px solid var(--ink);
 }
 
-.level:not([aria-pressed='true']) .share-bar {
-  opacity: 0.6;
-}
-
 .s-wrong {
   fill: var(--red);
 }
 
-.s-stale {
-  fill: var(--red);
-  fill-opacity: 0.45;
-}
-
 .s-refused {
-  fill: var(--blue);
-  fill-opacity: 0.35;
+  fill: var(--blue-mid);
 }
 
 .s-same {
@@ -757,22 +785,38 @@ strong.mono {
   outline-offset: -1px;
 }
 
-.lane {
+.r-lanes {
   position: absolute;
   top: 0;
   bottom: -1px;
-  left: 8px;
-  width: 8px;
+  left: 6px;
+  width: 16px;
+}
+
+.lane {
+  position: absolute;
+  inset-block: 0;
 }
 
 .lane.is-held {
+  left: 0;
+  width: 8px;
   background: var(--blue);
 }
 
 .lane.is-waits {
+  left: 9px;
+  width: 7px;
   border: 1px solid var(--blue);
   border-block: 0;
   background: repeating-linear-gradient(135deg, var(--blue) 0 2px, var(--sheet) 2px 6px);
+}
+
+.lane-names,
+.r-label {
+  display: none;
+  color: var(--ink-2);
+  font-size: 0.875rem;
 }
 
 .r-statement {
@@ -870,11 +914,16 @@ strong.mono {
 
 .register-key .lane {
   left: 0;
-  top: 3px;
-  bottom: 3px;
+  inset-block: 3px;
 }
 
+/* Narrow: one column of entries, with a lock gutter kept for every transaction. */
 @container (max-width: 560px) {
+  .lane-names,
+  .r-label {
+    display: block;
+  }
+
   .register,
   .register tbody {
     display: block;
@@ -886,8 +935,19 @@ strong.mono {
 
   .register tr {
     display: grid;
-    grid-template-columns: 1.75rem minmax(0, 1fr);
     border-bottom: 1px solid var(--rule-2);
+  }
+
+  .register.has-2 tr {
+    grid-template-columns: 1.75rem repeat(2, 20px) minmax(0, 1fr);
+  }
+
+  .register.has-3 tr {
+    grid-template-columns: 1.75rem repeat(3, 20px) minmax(0, 1fr);
+  }
+
+  .register tr.is-lit {
+    background: var(--shell-tint);
   }
 
   .register td {
@@ -899,22 +959,43 @@ strong.mono {
   }
 
   .register .r-tx {
-    border-left: 0;
+    display: contents;
   }
 
-  .register .r-tx.is-idle {
-    display: none;
+  .r-lanes {
+    position: relative;
+    grid-row: 1 / span 2;
+    inset: 0;
+    margin-bottom: -1px;
+  }
+
+  .r-tx:nth-child(2) .r-lanes {
+    grid-column: 2;
+  }
+
+  .r-tx:nth-child(3) .r-lanes {
+    grid-column: 3;
+  }
+
+  .r-tx:nth-child(4) .r-lanes {
+    grid-column: 4;
+  }
+
+  .r-entry {
+    grid-area: 1 / -2 / 2 / -1;
+    padding: var(--s-2) 0 var(--s-2) var(--s-2);
   }
 
   .register .r-data {
-    grid-column: 2;
+    grid-area: 2 / -2 / 3 / -1;
     width: auto;
-    padding: 0 0 var(--s-2) 26px;
+    padding: 0 0 var(--s-2) var(--s-2);
     border-left: 0;
   }
 
-  .register .r-data:empty {
-    display: none;
+  .register tr:first-child .r-data {
+    grid-row: 1;
+    padding-top: var(--s-2);
   }
 
   .r-who {
@@ -953,9 +1034,19 @@ strong.mono {
   color: var(--ink-2);
 }
 
-.repair .is-fails {
-  color: var(--red);
-  font-weight: 700;
+.no-help {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-4) var(--s-5);
+  border-top: 1px solid var(--rule);
+}
+
+.no-help h3 {
+  font-size: 1.0625rem;
+}
+
+.no-help p {
+  max-width: 75ch;
 }
 
 .repair .is-holds {
@@ -983,10 +1074,8 @@ strong.mono {
 }
 
 @media (max-width: 760px) {
-  .tabs,
-  #summary,
-  #register {
-    scroll-margin-top: 116px;
+  html {
+    scroll-padding-top: 116px;
   }
 
   .panel-head .panel-title {
@@ -1008,7 +1097,8 @@ strong.mono {
   .register-intro,
   .register-end,
   .register-key,
-  .repairs {
+  .repairs,
+  .no-help {
     padding-inline: var(--s-4);
   }
 
@@ -1018,6 +1108,6 @@ strong.mono {
 
   .level {
     grid-template-columns: minmax(0, 1fr);
-    padding: var(--s-3) 0;
+    padding: var(--s-3);
   }
 }

@@ -1,6 +1,6 @@
 :root {
   /* The signal box: cool register paper, white sheets, ink. */
-  --ground: #e9ece8;
+  --ground: #eef0ed;
   --sheet: #fdfefd;
   --sheet-2: #f2f5f2;
   --paper: #ffffff;
@@ -20,6 +20,7 @@
 
   /* Lever colours. Blue is the lock lever: a held lock or a wait. Red is danger: wrong data or an impossible read. */
   --blue: #1c4e8c;
+  --blue-mid: #6f8fb8;
   --blue-tint: #e3ebf5;
   --red: #b3231b;
 
