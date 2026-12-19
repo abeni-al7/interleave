@@ -3,7 +3,7 @@
 import { print, replaceVar, walk, type Expr } from './expr.ts'
 import type { Level } from './engine.ts'
 import { explore, type Exploration } from './explore.ts'
-import { printStep, type Scenario, type Statement, type Step, type Tx } from './scenario.ts'
+import { printStep, readScenario, type Scenario, type Statement, type Step, type Tx } from './scenario.ts'
 
 export interface Fix {
   id: 'atomic' | 'lock' | 'order' | 'rr' | 'ser'
@@ -122,4 +122,19 @@ export function fixes(s: Scenario, levels: Record<Level, Exploration>): Fix[] {
   add('rr', 'Run at Repeatable Read', 'Each transaction sees one fixed moment, and Postgres refuses a write to a row that changed since.', 'rr', [], levels.rr)
   add('ser', 'Run at Serializable', 'Postgres watches what each transaction read and refuses one whenever the mix could not have happened one at a time.', 'ser', [], levels.ser)
   return out
+}
+
+/** The scenario text with a repair written into it; everything else stays as the user wrote it. */
+export function applyFix(text: string, fix: Fix): string {
+  const { scenario } = readScenario(text)
+  if (!scenario) return text
+  const lines = text.replace(/\r/g, '').split('\n')
+  for (const tx of [...scenario.txs].reverse()) {
+    const changed = fix.changed.find((c) => c.name === tx.name)
+    if (!changed) continue
+    let end = tx.line
+    while (end < lines.length && !/^\s*(setup|transaction\s+[A-Za-z][\w-]*)\s*:/i.test(lines[end]!)) end++
+    lines.splice(tx.line, end - tx.line, ...changed.steps.map((x) => `  ${x};`), '')
+  }
+  return lines.join('\n')
 }

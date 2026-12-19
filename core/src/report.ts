@@ -27,7 +27,7 @@ export const SUMMARY_TEXT: Record<Summary, string> = {
 export const PATTERN_TEXT: Record<Pattern, { name: string; what: string }> = {
   'lost-update': { name: 'Lost update', what: 'Two transactions read the same row, and the second write is based on the old value, so it erases the first.' },
   'write-skew': { name: 'Write skew', what: 'Each transaction checks rows that the other one is changing. They write different rows, so nothing collides.' },
-  phantom: { name: 'Phantom', what: 'Each transaction checks that no such row exists, and the other one is adding it.' },
+  phantom: { name: 'Phantom', what: 'Each transaction checks which rows exist, and the other one is adding a row that the check would have counted.' },
   'read-skew': { name: 'Read skew', what: 'A transaction reads part of the data before a change and part after it.' },
 }
 

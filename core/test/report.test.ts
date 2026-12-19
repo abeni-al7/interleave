@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EXAMPLES, analyze, fromFragment, summaryLine, toFragment, type Report } from '../src/index.ts'
+import { EXAMPLES, analyze, applyFix, fromFragment, missed, replay, summaryLine, toFragment, type Report } from '../src/index.ts'
 
 const by = Object.fromEntries(EXAMPLES.map((e) => [e.id, analyze(e.text)])) as Record<string, Report>
 const held = (r: Report) => r.fixes.filter((f) => f.works).map((f) => `${f.id}${f.retries ? ' with retries' : ''}`)
@@ -60,4 +60,26 @@ describe('reading a scenario', () => {
 it('carries a scenario through a link', async () => {
   const text = EXAMPLES[1]!.text
   expect(await fromFragment(`#${await toFragment({ text })}`)).toEqual({ text })
+})
+
+describe('using a repair', () => {
+  it('writes it into the scenario and then finds nothing wrong', () => {
+    const text = EXAMPLES[0]!.text
+    const next = applyFix(text, by.withdraw!.fixes[0]!)
+    expect(next).toContain('create table accounts (id int primary key, balance int);')
+    expect(next).toContain('UPDATE accounts SET balance = balance - 80 WHERE id = 1 AND balance >= 80;')
+    expect(analyze(next)).toMatchObject({ summary: 'safe', problems: [] })
+  })
+
+  it('works for every repair that rewrites statements', () => {
+    for (const e of EXAMPLES) for (const f of by[e.id]!.fixes.filter((x) => x.works && x.changed.length)) expect(analyze(applyFix(e.text, f)).summary, `${e.id} ${f.id}`).toBe('safe')
+  })
+})
+
+it('says which change each read missed', () => {
+  const { scenario, levels } = by.oncall!
+  const { world } = replay(scenario!, 'rc', levels!.rc.outcomes[0]!.picks)
+  const m = missed(scenario!, 'rc', world)
+  expect(m).toHaveLength(2)
+  expect(m.every((x) => world.events[x.read]!.kind === 'read' && world.events[x.write]!.kind === 'write')).toBe(true)
 })

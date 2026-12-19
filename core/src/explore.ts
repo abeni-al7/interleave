@@ -1,7 +1,7 @@
 // Runs every order of the transactions' statements and sorts the results by one question:
 // could this have happened with the transactions running one at a time?
 
-import { print, type Row, type Value } from './expr.ts'
+import { evaluate, print, type Row, type Value } from './expr.ts'
 import { advance, finalState, fork, ready, start, type Event, type Level, type Status, type World } from './engine.ts'
 import type { Scenario } from './scenario.ts'
 
@@ -212,4 +212,46 @@ export function* orders(s: Scenario, level: Level): Generator<{ picks: number[];
     }
   }
   yield* visit(start(s), [])
+}
+
+/** A read and a write that overlapped: the read does not include what the write did. Both are event numbers. */
+export interface Missed {
+  read: number
+  write: number
+}
+
+/** For each read of a committed transaction, the committed writes by others that it did not see. */
+export function missed(s: Scenario, level: Level, world: World): Missed[] {
+  const { events } = world
+  const commitAt = world.txs.map((_, i) => events.findIndex((e) => e.tx === i && e.kind === 'commit'))
+  const out: Missed[] = []
+  events.forEach((r, at) => {
+    const step = s.txs[r.tx]!.steps[r.step]
+    if (r.kind !== 'read' || commitAt[r.tx]! < 0 || step?.k !== 'sql' || step.sql.k !== 'select') return
+    const { table, where } = step.sql
+    const snapshot = level === 'rc' ? at : events.findIndex((e) => e.tx === r.tx)
+    events.forEach((w, n) => {
+      const by = s.txs[w.tx]!.steps[w.step]
+      if (w.kind !== 'write' || w.tx === r.tx || commitAt[w.tx]! < snapshot || by?.k !== 'sql' || by.sql.table !== table) return
+      // The writer has to have started before the reader finished, or they ran one after the other.
+      if (events.findIndex((e) => e.tx === w.tx) > commitAt[r.tx]!) return
+      const same = w.touched.some((t) => r.touched.some((x) => x.tuple === t.tuple))
+      const fits = w.rows.some((row) => where === null || evaluate(where, row, world.txs[r.tx]!.vars) === true)
+      if (same || fits) out.push({ read: at, write: n })
+    })
+  })
+  return out
+}
+
+/** Every distinct way it can end when the transactions run one at a time. */
+export function oneAtATime(s: Scenario): { order: number[]; state: Record<string, Row[]>; statuses: Status[] }[] {
+  const out = new Map<string, { order: number[]; state: Record<string, Row[]>; statuses: Status[] }>()
+  for (const order of permutations(s.txs.map((_, i) => i))) {
+    const w = start(s)
+    for (const i of order) while (w.txs[i]!.status === 'running') advance(w, s, 'rc', i)
+    const { state, statuses } = resultOf(w, s)
+    const key = `${statuses} ${stateKey(state)}`
+    if (!out.has(key)) out.set(key, { order, state, statuses })
+  }
+  return [...out.values()]
 }
