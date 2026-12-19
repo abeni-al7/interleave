@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T01:43:59+00:00",
+  "title": "Design System: Interleave",
+  "extensions": {
+    "colorMeta": {
+      "shell": {
+        "role": "primary",
+        "displayName": "Bottle Green",
+        "canonical": "#14342b",
+        "oklch": "oklch(29.8% 0.042 173)",
+        "tonalRamp": [
+          "#010f0a",
+          "#112b23",
+          "#294940",
+          "#49695f",
+          "#698b80",
+          "#8baea2",
+          "#b3d1c7",
+          "#dff4ed"
+        ]
+      },
+      "shell-2": {
+        "role": "primary",
+        "displayName": "Bottle Green, Lit",
+        "canonical": "#24493e",
+        "oklch": "oklch(37.4% 0.047 172)",
+        "tonalRamp": [
+          "#000f0a",
+          "#0c2b23",
+          "#254a3f",
+          "#456a5e",
+          "#658c7f",
+          "#87afa2",
+          "#b0d2c6",
+          "#ddf5ec"
+        ]
+      },
+      "shell-tint": {
+        "role": "primary",
+        "displayName": "Green Tint",
+        "canonical": "#e1e8e4",
+        "oklch": "oklch(92.5% 0.009 161)",
+        "tonalRamp": [
+          "#090c0a",
+          "#222624",
+          "#3e4440",
+          "#5d635f",
+          "#7e8480",
+          "#a0a7a3",
+          "#c5cbc7",
+          "#ebf0ed"
+        ]
+      },
+      "on-shell": {
+        "role": "primary",
+        "displayName": "Band Lettering",
+        "canonical": "#f2f5f2",
+        "oklch": "oklch(96.7% 0.005 146)",
+        "tonalRamp": [
+          "#0a0b0a",
+          "#242624",
+          "#404340",
+          "#5f625f",
+          "#808380",
+          "#a3a6a3",
+          "#c7cac7",
+          "#edefed"
+        ]
+      },
+      "on-shell-2": {
+        "role": "primary",
+        "displayName": "Band Lettering, Dim",
+        "canonical": "#b4c6be",
+        "oklch": "oklch(81.1% 0.023 167)",
+        "tonalRamp": [
+          "#060d0a",
+          "#1c2823",
+          "#37463f",
+          "#55665f",
+          "#76877f",
+          "#98aaa2",
+          "#becdc6",
+          "#e6f2ed"
+        ]
+      },
+      "blue": {
+        "role": "secondary",
+        "displayName": "Lock Blue",
+        "canonical": "#1c4e8c",
+        "oklch": "oklch(42.5% 0.116 256)",
+        "tonalRamp": [
+          "#000924",
+          "#002350",
+          "#0d417e",
+          "#3062a1",
+          "#5184c6",
+          "#73a7ed",
+          "#a6ccfe",
+          "#e4f0ff"
+        ]
+      },
+      "blue-mid": {
+        "role": "secondary",
+        "displayName": "Lock Blue, Pale",
+        "canonical": "#6f8fb8",
+        "oklch": "oklch(64.2% 0.072 255)",
+        "tonalRamp": [
+          "#010b1d",
+          "#0e2542",
+          "#264367",
+          "#456389",
+          "#6585ad",
+          "#87a8d2",
+          "#afccf1",
+          "#e4f0ff"
+        ]
+      },
+      "red": {
+        "role": "tertiary",
+        "displayName": "Danger Red",
+        "canonical": "#b3231b",
+        "oklch": "oklch(49.9% 0.181 29)",
+        "tonalRamp": [
+          "#210000",
+          "#4e0000",
+          "#810001",
+          "#b12019",
+          "#d94b3d",
+          "#fe7565",
+          "#feb4a8",
+          "#ffe9e5"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#eef0ed",
+        "oklch": "oklch(95.3% 0.005 135)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#242524",
+          "#414240",
+          "#60625f",
+          "#818380",
+          "#a4a6a3",
+          "#c8cac7",
+          "#eeefed"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "canonical": "#fdfefd",
+        "oklch": "oklch(99.6% 0.002 146)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#414241",
+          "#616161",
+          "#828282",
+          "#a4a5a4",
+          "#c8c9c8",
+          "#eeeeee"
+        ]
+      },
+      "sheet-2": {
+        "role": "neutral",
+        "displayName": "Sheet, Shaded",
+        "canonical": "#f2f5f2",
+        "oklch": "oklch(96.7% 0.005 146)",
+        "tonalRamp": [
+          "#0a0b0a",
+          "#242624",
+          "#404340",
+          "#5f625f",
+          "#808380",
+          "#a3a6a3",
+          "#c7cac7",
+          "#edefed"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#c1cac4",
+        "oklch": "oklch(83.0% 0.013 157)",
+        "tonalRamp": [
+          "#090c0a",
+          "#212723",
+          "#3d443f",
+          "#5c645e",
+          "#7c857f",
+          "#9fa8a2",
+          "#c4cbc6",
+          "#eaf0ec"
+        ]
+      },
+      "rule-2": {
+        "role": "neutral",
+        "displayName": "Faint Rule",
+        "canonical": "#dfe5e0",
+        "oklch": "oklch(91.6% 0.009 151)",
+        "tonalRamp": [
+          "#0a0c0a",
+          "#222623",
+          "#3f433f",
+          "#5e635e",
+          "#7f847f",
+          "#a1a7a2",
+          "#c6cbc6",
+          "#ecefec"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1a2320",
+        "oklch": "oklch(24.6% 0.014 173)",
+        "tonalRamp": [
+          "#080c0b",
+          "#1f2724",
+          "#3b4541",
+          "#5a6460",
+          "#7a8581",
+          "#9da8a4",
+          "#c2ccc8",
+          "#e9f0ee"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink, Second",
+        "canonical": "#44524c",
+        "oklch": "oklch(42.4% 0.020 168)",
+        "tonalRamp": [
+          "#070d0a",
+          "#1d2823",
+          "#384640",
+          "#57655f",
+          "#778680",
+          "#9aa9a2",
+          "#bfcdc7",
+          "#e7f1ed"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink, Third",
+        "canonical": "#596861",
+        "oklch": "oklch(50.2% 0.021 166)",
+        "tonalRamp": [
+          "#060d0a",
+          "#1d2823",
+          "#38463f",
+          "#56655e",
+          "#77877f",
+          "#99aaa2",
+          "#bfcdc6",
+          "#e7f1ec"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The summary sentence only."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "\"Interleave\" beside its glyph; the empty-state and problems headings use the same size."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Panel titles."
+      },
+      "subhead": {
+        "displayName": "Subhead",
+        "purpose": "The title of each repair, and \"Does not help\"."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Level names, field labels, tabs, menu items, transaction names in the narrow register."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text; the summary line capped at 68ch, repairs at 75ch, the register's opening line at 80ch, the footer at 90ch."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Register words, level counts, endings (1.3 line height), hints, notes, problems, result labels, footer."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Bar, ink and outline buttons."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Level descriptions, the lock key, the Examples menu stories, data labels in the narrow register."
+      },
+      "column-head": {
+        "displayName": "Column Head",
+        "purpose": "The register's heads, sentence case."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "SQL, rows of data, line numbers, the shared link."
+      },
+      "data-strong": {
+        "displayName": "Data Strong",
+        "purpose": "A row of committed data that this line changed."
+      },
+      "data-small": {
+        "displayName": "Data Small",
+        "purpose": "Line buttons."
+      },
+      "citation": {
+        "displayName": "Citation",
+        "purpose": "A line cited in an Explain answer (L3)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tab-rule",
+        "value": "inset 0 3px 0 var(--ink)",
+        "purpose": "The 3px ink rule on the selected tab. A rule, not elevation; the system has no shadows."
+      }
+    ],
+    "patterns": [
+      {
+        "name": "lock-held",
+        "value": "8px var(--blue) bar, full line height plus the 1px rule below",
+        "purpose": "A transaction holds a row lock, in the register and its key."
+      },
+      {
+        "name": "lock-waits",
+        "value": "repeating-linear-gradient(135deg, var(--blue) 0 2px, var(--sheet) 2px 6px), 7px wide, 1px var(--blue) sides",
+        "purpose": "A transaction waits for a row lock, in the register and its key."
+      },
+      {
+        "name": "impossible-read",
+        "value": "vertical var(--red) stripes, 0.6 wide every 1.2 of a 100-unit bar",
+        "purpose": "The share of orders with an impossible read in a level bar."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing curve, token --ease."
+      },
+      {
+        "name": "state-change",
+        "value": "160ms",
+        "purpose": "Background and border colour changes on bar, ink and outline buttons. Nothing moves."
+      },
+      {
+        "name": "jump",
+        "value": "scrollIntoView smooth, block center or start",
+        "purpose": "Line buttons and citations center the line; header Share and Explain scroll to the tabs, and a repair scrolls to the summary or the register (block start)."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition none, scroll behavior auto",
+        "purpose": "prefers-reduced-motion: reduce removes every transition and smooth scroll."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sticky-scenario",
+        "value": "1101px (min-width)"
+      },
+      {
+        "name": "one-column",
+        "value": "1100px"
+      },
+      {
+        "name": "compact",
+        "value": "760px"
+      },
+      {
+        "name": "register-stack",
+        "value": "560px (container width of the register)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bar Button",
+      "kind": "button",
+      "refersTo": "button-bar",
+      "description": "Header actions on the green band: Examples, Share, Explain, each with a 16px stroke icon.",
+      "html": "<div class=\"ds-band\"><button class=\"ds-btn ds-btn-bar\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 17H7A5 5 0 0 1 7 7h2\"/><path d=\"M15 7h2a5 5 0 1 1 0 10h-2\"/><line x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\"/></svg> Share</button></div>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:0;background:none;color:inherit;font:700 .9375rem/1 var(--sans,'Albert Sans',system-ui,sans-serif);cursor:pointer;transition:background-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1)),border-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1))}.ds-btn:focus-visible{outline:2px solid var(--shell,#14342b);outline-offset:2px}.ds-btn:disabled{opacity:.55;cursor:not-allowed}.ds-band{padding:8px 24px;background:var(--shell,#14342b)}.ds-btn-bar{border-color:var(--on-shell-2,#b4c6be);color:var(--on-shell,#f2f5f2)}.ds-btn-bar:hover:not(:disabled){background:var(--shell-2,#24493e)}.ds-btn-bar:focus-visible{outline-color:var(--on-shell,#f2f5f2)}"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "The main action inside a panel: Make a link, Copy link, Explain this order.",
+      "html": "<button class=\"ds-btn ds-btn-ink\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 17H7A5 5 0 0 1 7 7h2\"/><path d=\"M15 7h2a5 5 0 1 1 0 10h-2\"/><line x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\"/></svg> Make a link</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:0;background:none;color:inherit;font:700 .9375rem/1 var(--sans,'Albert Sans',system-ui,sans-serif);cursor:pointer;transition:background-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1)),border-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1))}.ds-btn:focus-visible{outline:2px solid var(--shell,#14342b);outline-offset:2px}.ds-btn:disabled{opacity:.55;cursor:not-allowed}.ds-btn-ink{background:var(--ink,#1a2320);color:var(--sheet,#fdfefd)}.ds-btn-ink:hover:not(:disabled){background:var(--shell-2,#24493e)}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "The one action under each repair.",
+      "html": "<button class=\"ds-btn ds-btn-outline\">Write it into the scenario</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid transparent;border-radius:0;background:none;color:inherit;font:700 .9375rem/1 var(--sans,'Albert Sans',system-ui,sans-serif);cursor:pointer;transition:background-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1)),border-color 160ms var(--ease,cubic-bezier(0.16,1,0.3,1))}.ds-btn:focus-visible{outline:2px solid var(--shell,#14342b);outline-offset:2px}.ds-btn:disabled{opacity:.55;cursor:not-allowed}.ds-btn-outline{border-color:var(--ink,#1a2320);color:var(--ink,#1a2320)}.ds-btn-outline:hover{background:var(--shell-tint,#e1e8e4)}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "line-button",
+      "description": "Jumps to a line of the register, or selects a line of the scenario from a problem.",
+      "html": "<button class=\"ds-line\">line 3</button>",
+      "css": ".ds-line{position:relative;min-height:26px;padding:0 8px;border:1px solid var(--ink-3,#596861);border-radius:0;background:var(--sheet,#fdfefd);color:var(--ink,#1a2320);font:400 .75rem var(--mono,'JetBrains Mono',ui-monospace,monospace);font-variant-ligatures:none;cursor:pointer}.ds-line::before{content:'';position:absolute;inset:-10px -2px}.ds-line:hover{border-color:var(--ink,#1a2320)}.ds-line:focus-visible{outline:2px solid var(--shell,#14342b);outline-offset:2px}"
+    },
+    {
+      "name": "Scenario Input",
+      "kind": "input",
+      "refersTo": "input-code",
+      "description": "The scenario textarea in mono; border and a 2px ring turn ink on focus.",
+      "html": "<textarea class=\"ds-code\" rows=\"5\" aria-label=\"Scenario\" spellcheck=\"false\" wrap=\"off\">transaction phone:\n  bal = select balance from accounts where id = 1;\n  require :bal &gt;= 80;\n  update accounts set balance = :bal - 80 where id = 1;</textarea>",
+      "css": ".ds-code{box-sizing:border-box;width:100%;padding:12px;border:1px solid var(--ink-3,#596861);border-radius:0;background:var(--sheet,#fdfefd);color:var(--ink,#1a2320);caret-color:var(--ink,#1a2320);font:400 .8125rem/1.6 var(--mono,'JetBrains Mono',ui-monospace,monospace);font-variant-ligatures:none;resize:vertical}.ds-code:focus{border-color:var(--ink,#1a2320);outline:2px solid var(--ink,#1a2320);outline-offset:0}"
+    },
+    {
+      "name": "The Register",
+      "kind": "custom",
+      "refersTo": "register-row",
+      "description": "The signature: one order of two transactions, a line per event, lock bars in each column, committed data last. This sample adds a wait to show both bars.",
+      "html": "<table class=\"ds-reg\"><thead><tr><th scope=\"col\" class=\"ds-n\">No.</th><th scope=\"col\" class=\"ds-tx\">phone</th><th scope=\"col\" class=\"ds-tx\">laptop</th><th scope=\"col\" class=\"ds-data\">Committed data</th></tr></thead><tbody><tr><td class=\"ds-n\">0</td><td class=\"ds-tx\"></td><td class=\"ds-tx\"></td><td class=\"ds-data\"><span class=\"ds-cols\">(id, balance)</span><br>(1, 100)</td></tr><tr><td class=\"ds-n\">1</td><td class=\"ds-tx\"><code>bal = select balance from accounts where id = 1</code><p>returns 100</p><p><code>require :bal &gt;= 80</code> passes</p><p class=\"ds-miss\">Read too early: laptop changes this at <button class=\"ds-line\">line 3</button></p></td><td class=\"ds-tx\"></td><td class=\"ds-data\"></td></tr><tr><td class=\"ds-n\">2</td><td class=\"ds-tx\"></td><td class=\"ds-tx\"><code>bal = select balance from accounts where id = 1</code><p>returns 100</p><p><code>require :bal &gt;= 80</code> passes</p></td><td class=\"ds-data\"></td></tr><tr><td class=\"ds-n\">3</td><td class=\"ds-tx\"></td><td class=\"ds-tx\"><span class=\"ds-held\"></span><code>update accounts set balance = :bal - 80 where id = 1</code><p>changes 1 row to (1, 20)</p></td><td class=\"ds-data\"></td></tr><tr><td class=\"ds-n\">4</td><td class=\"ds-tx\"><span class=\"ds-waits\"></span><code>update accounts set balance = :bal - 80 where id = 1</code><p>waits for laptop</p></td><td class=\"ds-tx\"><span class=\"ds-held\"></span></td><td class=\"ds-data\"></td></tr><tr><td class=\"ds-n\">5</td><td class=\"ds-tx\"><span class=\"ds-waits\"></span></td><td class=\"ds-tx\"><span class=\"ds-held\"></span><code>COMMIT</code></td><td class=\"ds-data\"><span class=\"ds-changed\">(1, 20)</span></td></tr><tr><td class=\"ds-n\">6</td><td class=\"ds-tx\"><span class=\"ds-held\"></span><code>update accounts set balance = :bal - 80 where id = 1</code><p>the wait ends; changes 1 row to (1, 20)</p></td><td class=\"ds-tx\"></td><td class=\"ds-data\"></td></tr><tr><td class=\"ds-n\">7</td><td class=\"ds-tx\"><span class=\"ds-held\"></span><code>COMMIT</code></td><td class=\"ds-tx\"></td><td class=\"ds-data\">(1, 20)</td></tr></tbody></table><ul class=\"ds-key\"><li><span class=\"ds-held\"></span>holds a row lock</li><li><span class=\"ds-waits\"></span>waits for one</li></ul>",
+      "css": ".ds-line{position:relative;min-height:26px;padding:0 8px;border:1px solid var(--ink-3,#596861);border-radius:0;background:var(--sheet,#fdfefd);color:var(--ink,#1a2320);font:400 .75rem var(--mono,'JetBrains Mono',ui-monospace,monospace);font-variant-ligatures:none;cursor:pointer}.ds-line::before{content:'';position:absolute;inset:-10px -2px}.ds-line:hover{border-color:var(--ink,#1a2320)}.ds-line:focus-visible{outline:2px solid var(--shell,#14342b);outline-offset:2px}.ds-reg{width:100%;border-collapse:collapse;table-layout:fixed;background:var(--sheet,#fdfefd);color:var(--ink,#1a2320);font:400 .9375rem/1.5 var(--sans,'Albert Sans',system-ui,sans-serif)}.ds-reg th,.ds-reg td{position:relative;padding:8px 12px;border-bottom:1px solid var(--rule-2,#dfe5e0);text-align:left;vertical-align:top}.ds-reg th{border-bottom:1px solid var(--ink,#1a2320);font-weight:700}.ds-reg .ds-n{width:2.5rem;padding-left:0;color:var(--ink-3,#596861)}.ds-reg td.ds-n{font:400 .8125rem/1.5 var(--mono,'JetBrains Mono',ui-monospace,monospace)}.ds-reg .ds-tx{padding-left:26px;border-left:1px solid var(--rule,#c1cac4)}.ds-reg .ds-data{width:24%;padding-right:0;border-left:1px solid var(--rule,#c1cac4)}.ds-reg td.ds-data{font:400 .8125rem/1.6 var(--mono,'JetBrains Mono',ui-monospace,monospace);font-variant-ligatures:none}.ds-reg code{font:400 .8125rem/1.5 var(--mono,'JetBrains Mono',ui-monospace,monospace);font-variant-ligatures:none;overflow-wrap:anywhere}.ds-reg p{margin:0;color:var(--ink-2,#44524c)}.ds-reg .ds-miss{color:var(--red,#b3231b);font-weight:700}.ds-cols{color:var(--ink-2,#44524c)}.ds-changed{font-weight:600;text-decoration:underline;text-underline-offset:3px}.ds-held,.ds-waits{position:absolute;top:0;bottom:-1px;box-sizing:border-box}.ds-held{left:6px;width:8px;background:var(--blue,#1c4e8c)}.ds-waits{left:15px;width:7px;border:1px solid var(--blue,#1c4e8c);border-block:0;background:repeating-linear-gradient(135deg,var(--blue,#1c4e8c) 0 2px,var(--sheet,#fdfefd) 2px 6px)}.ds-key{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0;padding:12px 0 0;list-style:none;color:var(--ink-2,#44524c);font:400 .875rem/1.5 var(--sans,'Albert Sans',system-ui,sans-serif)}.ds-key li{position:relative;padding-left:16px}.ds-key .ds-held,.ds-key .ds-waits{left:0;top:3px;bottom:3px}"
+    },
+    {
+      "name": "Level Row",
+      "kind": "custom",
+      "refersTo": "level-row-selected",
+      "description": "An isolation level as one button: name and description, its orders as one bar, the counts in words.",
+      "html": "<div><button class=\"ds-level\" aria-pressed=\"true\"><span><strong>Read Committed</strong><small>each statement sees the latest commits (Postgres's default)</small></span><svg class=\"ds-bar\" width=\"100%\" height=\"18\" viewBox=\"0 0 100 1\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><rect class=\"ds-wrong\" x=\"0\" width=\"85.7\" height=\"1\"/><rect class=\"ds-same\" x=\"85.7\" width=\"14.3\" height=\"1\"/></svg><span class=\"ds-counts\">12 wrong, 2 correct</span></button><button class=\"ds-level\" aria-pressed=\"false\"><span><strong>Repeatable Read</strong><small>the whole transaction sees one moment</small></span><svg class=\"ds-bar\" width=\"100%\" height=\"18\" viewBox=\"0 0 100 1\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><rect class=\"ds-refused\" x=\"0\" width=\"85.7\" height=\"1\"/><rect class=\"ds-same\" x=\"85.7\" width=\"14.3\" height=\"1\"/></svg><span class=\"ds-counts\">12 refused, 2 correct</span></button></div>",
+      "css": ".ds-level{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr) minmax(0,11rem);align-items:center;gap:8px 16px;width:100%;min-height:60px;padding:8px 12px;border:0;border-bottom:1px solid var(--rule-2,#dfe5e0);border-radius:0;background:var(--sheet,#fdfefd);color:var(--ink,#1a2320);font:400 1rem/1.5 var(--sans,'Albert Sans',system-ui,sans-serif);text-align:left;cursor:pointer}.ds-level strong{display:block;font-weight:700}.ds-level small{color:var(--ink-2,#44524c);font-size:.875rem}.ds-level[aria-pressed=true]{background:var(--shell-tint,#e1e8e4)}.ds-level:hover strong,.ds-level[aria-pressed=true] strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.ds-level:focus-visible{outline:2px solid var(--shell,#14342b);outline-offset:2px}.ds-counts{font-size:.9375rem}.ds-bar{box-sizing:border-box;border:1px solid var(--ink,#1a2320)}.ds-wrong{fill:var(--red,#b3231b)}.ds-refused{fill:var(--blue-mid,#6f8fb8)}.ds-same{fill:var(--sheet,#fdfefd)}@media (max-width:760px){.ds-level{grid-template-columns:minmax(0,1fr);padding:12px}}"
+    },
+    {
+      "name": "Ending",
+      "kind": "chip",
+      "refersTo": "ending-selected",
+      "description": "Chooses which ending the register shows. The selected one is inked; a bad one that is not selected has its verdict in red.",
+      "html": "<div class=\"ds-ends\"><button class=\"ds-ending\" aria-pressed=\"true\"><strong>Refused, retry</strong> in 18 orders<br>ana commits, ben is refused</button><button class=\"ds-ending ds-bad\" aria-pressed=\"false\"><strong>Wrong data</strong> in 12 orders<br>both commit</button><button class=\"ds-ending\" aria-pressed=\"false\"><strong>Correct</strong> in 1 order<br>ana commits, ben declines</button></div>",
+      "css": ".ds-ends{display:flex;flex-wrap:wrap;gap:8px}.ds-ending{min-height:44px;padding:4px 12px;border:1px solid var(--ink-3,#596861);border-radius:0;background:var(--sheet,#fdfefd);color:var(--ink-2,#44524c);font:400 .9375rem/1.3 var(--sans,'Albert Sans',system-ui,sans-serif);text-align:left;cursor:pointer}.ds-ending strong{color:var(--ink,#1a2320);font-weight:700}.ds-bad strong{color:var(--red,#b3231b)}.ds-ending:hover{border-color:var(--ink,#1a2320)}.ds-ending:focus-visible{outline:2px solid var(--shell,#14342b);outline-offset:2px}.ds-ending[aria-pressed=true],.ds-ending[aria-pressed=true] strong{border-color:var(--ink,#1a2320);background:var(--ink,#1a2320);color:var(--sheet,#fdfefd)}"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tab-selected",
+      "description": "Share and Explain: two full-width tabs, the selected one marked by a 3px inset ink rule.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\" class=\"ds-on\">Share</button><button role=\"tab\" aria-selected=\"false\">Explain</button></div>",
+      "css": ".ds-tabs{display:flex;border:1px solid var(--rule,#c1cac4)}.ds-tabs button{flex:1;min-height:44px;border:0;border-radius:0;background:var(--sheet-2,#f2f5f2);color:var(--ink-2,#44524c);font:700 1rem var(--sans,'Albert Sans',system-ui,sans-serif);cursor:pointer}.ds-tabs button+button{border-left:1px solid var(--rule,#c1cac4)}.ds-tabs button.ds-on{background:var(--sheet,#fdfefd);color:var(--ink,#1a2320);box-shadow:inset 0 3px 0 var(--ink,#1a2320)}.ds-tabs button:focus-visible{outline:2px solid var(--shell,#14342b);outline-offset:2px}"
+    },
+    {
+      "name": "Examples Menu",
+      "kind": "nav",
+      "refersTo": "menu",
+      "description": "Examples dropdown under the header: a sheet with a 1px ink border; items tint on hover and focus.",
+      "html": "<ul class=\"ds-menu\"><li><button><strong>Two withdrawals</strong><span>Two requests each read a balance of 100, see enough, and withdraw 80.</span></button></li><li><button><strong>Two doctors go off call</strong><span>Someone must stay on call. Each doctor checks that two are on, then signs off.</span></button></li></ul>",
+      "css": ".ds-menu{box-sizing:border-box;width:min(380px,90vw);margin:0;padding:4px 0;list-style:none;border:1px solid var(--ink,#1a2320);background:var(--sheet,#fdfefd);color:var(--ink,#1a2320);font:400 1rem/1.5 var(--sans,'Albert Sans',system-ui,sans-serif)}.ds-menu button{display:grid;gap:4px;width:100%;padding:12px 16px;border:0;border-radius:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.ds-menu button span{color:var(--ink-2,#44524c);font-size:.875rem}.ds-menu button:hover,.ds-menu button:focus-visible{background:var(--shell-tint,#e1e8e4)}.ds-menu button:focus-visible{outline:2px solid var(--shell,#14342b);outline-offset:-2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Train Register",
+    "overview": "On a single line of track only the train carrying the token may enter, and the signaller writes every movement in the train register, one line per event with a column for each direction. Interleave prints a run of two or three transactions as a page of that register. Time runs down the page. Each transaction has its own column, a held lock is a blue bar down that column until the commit hands it back, and the last column gives the data as committed.\n\nThe world is the signal box: a bottle-green painted band across the top, cool register paper, near-white sheets in 1px rules, and ink. Words are Albert Sans; SQL, values and line numbers are JetBrains Mono. The page is dense and recomputes as the engineer types. It refuses the usual drawing for this problem, a sequence diagram with arrows: order is told by line number, and a line that depends on another names it.\n\nColour is kept for what the lever colours mean. Blue is the lock lever: a held lock, a wait, and in a lighter blue the share of orders Postgres refuses. Red is the danger lever: data that is wrong, or a read that never was. Each of these also says its word.",
+    "keyCharacteristics": [
+      "Bottle-green header band; cool grey-green ground; near-white sheet panels with 1px rules; square corners everywhere.",
+      "The register: numbered lines, a ruled column per transaction, a last column of committed data.",
+      "Lock bars that run unbroken from line to line: solid blue for held, hatched blue for waiting.",
+      "The three isolation levels as three rows, each with one bar split by share of orders.",
+      "The chosen ending filled with ink while the other endings stay outlined.",
+      "Two faces with fixed roles: Albert Sans for words, JetBrains Mono for SQL, values and line numbers.",
+      "No shadows, no decorative gradients, no rounded corners."
+    ],
+    "rules": [
+      {
+        "name": "The Danger Lever Rule",
+        "body": "Red means wrong data or a read that could not happen one at a time. A refused order is not wrong, so it is pale blue in the bar and bold ink in the register. Problems reading the scenario and errors are ink too, told by their words.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lock Lever Rule",
+        "body": "In the register, blue is only a held lock or a wait. Buttons, links, focus and selection are never blue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Word Beside It Rule",
+        "body": "No colour tells a state alone. Every level's bar has its counts in words, every ending starts with its verdict, and the lock bars have a key that names the ones present.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "What the engineer wrote and what the table holds are JetBrains Mono. What Interleave says about them is Albert Sans, even on the next line of the same cell.",
+        "section": "typography"
+      },
+      {
+        "name": "The Loaded Weights Rule",
+        "body": "Albert Sans is loaded at 400 and 700, JetBrains Mono at 400 and 600. Rank inside mono is 400 against 600.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Column Each Rule",
+        "body": "A transaction keeps its column for the whole page, and a lock bar stays in its transaction's gutter at every width. When the columns fold, the gutters do not.",
+        "section": "layout"
+      },
+      {
+        "name": "The Reading First Rule",
+        "body": "In one column the summary, levels, register and repairs come before the scenario that made them.",
+        "section": "layout"
+      },
+      {
+        "name": "The Seams Not Shadows Rule",
+        "body": "Sections are separated by 1px rules and tone (sheet against sheet-2), never by shadow or lift.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Unbroken Bar Rule",
+        "body": "A lock bar runs from the line that takes the lock to the line that gives it back, with no gap at the rules between.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Hatch Means Not Yet Rule",
+        "body": "Solid blue is a lock held; hatched blue is a lock wanted. With the colour removed, the two still read apart.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do give every event its own numbered line, and refer to another line by its number in a line button.",
+      "Do keep each transaction in one column, with its lock bars in that column's gutter.",
+      "Do draw a held lock as a solid blue bar and a wait as a hatched one, unbroken across lines.",
+      "Do keep red for wrong data and impossible reads, with words beside every use.",
+      "Do fill the chosen ending with ink and leave the others outlined.",
+      "Do underline a changed row of committed data and set it at 600.",
+      "Do set SQL, rows and line numbers in JetBrains Mono at 400 or 600 with ligatures off, a step below the surrounding text.",
+      "Do keep every corner square and rules 1px (2px for the summary frame, a bad result, a lit line and focus)."
+    ],
+    "donts": [
+      "Don't draw the order as a sequence diagram with arrows between the columns.",
+      "Don't use red for a refused order, a scenario problem or an error.",
+      "Don't use blue for links, buttons, focus or selection.",
+      "Don't colour a correct result green; \"Correct\" is ink, and its share of the bar is left as sheet.",
+      "Don't add shadows, decorative gradients or rounded corners; the hatch on a wait and the stripes on an impossible read are marks with a meaning, and the inset 3px rule on the selected tab is a rule.",
+      "Don't ask JetBrains Mono for 700 or Albert Sans for anything but 400 and 700."
+    ]
+  }
+}
